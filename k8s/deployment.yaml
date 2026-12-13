@@ -4,7 +4,7 @@ metadata:
   name: webapp
   labels: {app: webapp}
 spec:
-  replicas: 1            # deney betiği kubectl scale ile değiştirir
+  replicas: 1            # deney betigi kubectl scale ile degistirir
   selector:
     matchLabels: {app: webapp}
   template:
@@ -14,7 +14,7 @@ spec:
       containers:
         - name: webapp
           image: webapp:1.0
-          imagePullPolicy: Never   # imaj Minikube'ün Docker'ına yüklenir
+          imagePullPolicy: Never   # imaj Minikube'un Docker'ina yuklenir
           ports:
             - containerPort: 8080
           env:
