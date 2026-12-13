@@ -1,5 +1,5 @@
-"""Ham Locust/kubectl-top çıktılarından Tablo II ve Şekil 2'yi üretir.
-Kullanım: python analysis/analyze.py results
+"""Locust/kubectl-top ciktilarindan Tablo II ve sekil 2'yi uretir.
+Kullanim: python analysis/analyze.py results
 """
 import glob, os, re, sys
 import numpy as np
