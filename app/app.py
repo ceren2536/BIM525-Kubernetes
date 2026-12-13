@@ -1,11 +1,11 @@
-"""Sabit davranışlı HTTP uygulaması (deney yükü).
+"""Sabit davranisli HTTP uygulamasi (deney yuku).
 
-/work  : Sabit miktarda CPU işi yapar (SHA-256 zinciri). İş miktarı ITER ortam
-         değişkeniyle (veya ?iter= sorgu parametresiyle) belirlenir; böylece her
-         istek, her Pod'da ve her senaryoda aynı hesaplama maliyetine sahiptir.
-/health: Hazırlık/canlılık yoklaması için hafif uç nokta.
-Yanıt başlığındaki X-Pod, isteği hangi Pod'un karşıladığını gösterir; bu, yük
-dengelemenin gerçekten çalıştığını doğrulamak için kullanılır.
+/work  : Sabit miktarda CPU isi yapar (SHA-256 zinciri). Is miktari ITER ortam
+         degiskeniyle (veya ?iter= sorgu parametresiyle) belirlenir.Boylece her
+         istek, her Pod'da ve her senaryoda ayni hesaplama maliyetine sahiptir.
+/health: Hazirlik/canlilik yoklamasi icin hafif uc nokta.
+Yanit basligindaki X-Pod, istegi hangi Pod'un karsiladigini gosterir.Bu, yuk
+dengelemenin gercekten calistigini dogrulamak icin kullanilir.
 """
 import hashlib
 import os
