@@ -1,4 +1,5 @@
 
+
 from pathlib import Path
 import pandas as pd
 import matplotlib
@@ -6,20 +7,20 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-# Deney sonuçlarının bulunduğu klasör
+# Deney sonuclarinin bulundugu klasor
 results = Path(__file__).resolve().parent.parent / "results"
 
-# Gerçek deney verilerini oku
+# Gercek deney verilerini oku
 df = pd.read_csv(results / "summary.csv")
 df = df.sort_values("replicas")
 
 pods = df["replicas"]
 
-# Grafiklerin kaydedileceği klasör
+# Grafiklerin kaydedilecegi klasor
 output = results / "grafikler"
 output.mkdir(exist_ok=True)
 
-# Grafik oluşturma fonksiyonu
+# Grafik olusturma fonksiyonu
 def grafik(sutun, baslik, y_etiketi, dosya, tur, renk):
 
     ortalama = df[sutun]
@@ -59,14 +60,14 @@ def grafik(sutun, baslik, y_etiketi, dosya, tur, renk):
     fig.savefig(output / dosya, dpi=300)
     plt.close(fig)
 
-    print(f"Oluşturuldu: {dosya}")
+    print(f"Olusturuldu: {dosya}")
 
 
-# Grafik 1: İstek/saniye
+# Grafik 1: istek/saniye
 grafik(
     "rps",
-    "Pod Sayısına Göre İstek Karşılama Hızı",
-    "İstek/saniye",
+    "Pod Sayisina Gore istek Karsilama Hizi",
+    "istek/saniye",
     "grafik1_istek_sayisi.png",
     "bar",
     "#3282CE"
@@ -75,7 +76,7 @@ grafik(
 # Grafik 2: Ortalama gecikme
 grafik(
     "avg_ms",
-    "Pod Sayısına Göre Ortalama Yanıt Süresi",
+    "Pod Sayisina Gore Ortalama Yanit Suresi",
     "Ortalama gecikme (ms)",
     "grafik2_ortalama_gecikme.png",
     "line",
@@ -85,32 +86,37 @@ grafik(
 # Grafik 3: p95 gecikme
 grafik(
     "p95_ms",
-    "Pod Sayısına Göre p95 Gecikme",
+    "Pod Sayisina Gore p95 Gecikme",
     "p95 gecikme (ms)",
     "grafik3_p95_gecikme.png",
     "line",
     "#DC2626"
 )
 
-# Grafik 4: CPU kullanımı
+# Grafik 4: CPU kullanimi
 grafik(
     "cpu_total_m",
-    "Pod Sayısına Göre Toplam CPU Kullanımı",
-    "CPU kullanımı (mCPU)",
+    "Pod Sayisina Gore Toplam CPU Kullanimi",
+    "CPU kullanimi (mCPU)",
     "grafik4_cpu.png",
     "bar",
     "#EA580C"
 )
 
-# Grafik 5: Bellek kullanımı
+# Grafik 5: Bellek kullanimi
 grafik(
     "mem_total_mib",
-    "Pod Sayısına Göre Toplam Bellek Kullanımı",
-    "Bellek kullanımı (MiB)",
+    "Pod Sayisina Gore Toplam Bellek Kullanimi",
+    "Bellek kullanimi (MiB)",
     "grafik5_bellek.png",
     "bar",
     "#7C3AED"
 )
+
+print("\nBes grafik basariyla olusturuldu.")
+print(f"Grafik klasoru: {output}")
+
+
 
 print("\nBeş grafik başarıyla oluşturuldu.")
 print(f"Grafik klasörü: {output}")
