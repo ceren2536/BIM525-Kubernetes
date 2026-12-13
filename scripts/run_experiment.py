@@ -1,6 +1,6 @@
-"""Deney orkestratörü: 1/2/3 replika x N tekrar, her turda sıra rastgele.
+"""Deney orkestratoru: 1/2/3 replika x N tekrar, her turda sira rastgele.
 
-Örnek:
+ornek:
   python scripts/run_experiment.py --base-url http://127.0.0.1:30080 \
       --replicas 1 2 3 --repeats 3 --users 50 --duration 120 --warmup 30
 """
@@ -23,7 +23,7 @@ def scale(deploy, n, selector):
         if len(out) == n and all(" Running " in l and l.split()[1].split("/")[0] == l.split()[1].split("/")[1] for l in out):
             return
         time.sleep(2)
-    raise RuntimeError("Pod'lar hazır olmadı")
+    raise RuntimeError("Pod'lar hazir olmadi")
 
 
 def parse_cpu(s):   # "123m" -> 123 ; "1" -> 1000
@@ -38,7 +38,7 @@ def parse_mem(s):   # "45Mi" -> 45 MiB
 
 
 class Sampler(threading.Thread):
-    """Her `period` sn'de kubectl top pods ve yük üretecinin (ana makine) CPU'sunu kaydeder."""
+    """Her `period` sn'de kubectl top pods ve yuk uretecinin (ana makine) CPU'sunu kaydeder."""
     def __init__(self, selector, path, period=5):
         super().__init__(daemon=True)
         self.selector, self.path, self.period = selector, path, period
@@ -106,6 +106,11 @@ def main():
             open(os.path.join(a.out, f"{tag}_locust.log"), "w").write(r.stdout + r.stderr)
             print(f"[{datetime.now():%H:%M:%S}] {tag}: tamam (rc={r.returncode})", flush=True)
             time.sleep(a.settle)
+
+
+if __name__ == "__main__":
+    main()
+
 
 
 if __name__ == "__main__":
