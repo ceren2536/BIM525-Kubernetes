@@ -1,8 +1,8 @@
-"""Locust yük senaryosu: kapalı döngü, sabit eşzamanlı kullanıcı, bekleme yok.
+"""Locust yuk senaryosu: kapali dongu, sabit eszamanli kullanici, bekleme yok.
 
-Ortam değişkenleri:
-  CONN_CLOSE=1 -> her istekte yeni TCP bağlantısı (kube-proxy istek bazlı dağıtır)
-  POD_LOG=<dosya> -> test sonunda Pod başına istek sayısını CSV'ye yazar
+Ortam degiskenleri:
+  CONN_CLOSE=1 -> her istekte yeni TCP baglantisi (kube-proxy istek bazli dagitir)
+  POD_LOG=<dosya> -> test sonunda Pod basina istek sayisini CSV'ye yazar
 """
 import csv
 import os
