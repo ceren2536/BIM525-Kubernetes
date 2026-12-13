@@ -1,4 +1,4 @@
-"""Tablo I için donanım/yazılım bilgisini env.json'a yazar."""
+"""Tablo I icin donanim/yazilim bilgisini env.json'a yazar."""
 import json, platform, subprocess, sys
 import psutil
 
