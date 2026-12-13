@@ -1,5 +1,5 @@
-"""İstekler Pod'lara gerçekten dağılıyor mu? (geçerlilik kontrolü)
-Kullanım: python scripts/verify_balancing.py http://127.0.0.1:PORT 300
+"""Istekler Pod'lara gercekten dagiliyor mu? (gecerlilik kontrolu)
+Kullanim: python scripts/verify_balancing.py http://127.0.0.1:PORT 300
 """
 import sys
 from collections import Counter
@@ -13,4 +13,4 @@ for _ in range(n):
     c[r.headers.get("X-Pod", r.json().get("pod"))] += 1
 for pod, k in sorted(c.items()):
     print(f"{pod}: {k} ({100*k/n:.1f}%)")
-print("Farklı Pod sayısı:", len(c))
+print("Farkli Pod sayisi:", len(c))
