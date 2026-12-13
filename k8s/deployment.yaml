@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webapp
+  labels: {app: webapp}
+spec:
+  replicas: 1            # deney betiği kubectl scale ile değiştirir
+  selector:
+    matchLabels: {app: webapp}
+  template:
+    metadata:
+      labels: {app: webapp}
+    spec:
+      containers:
+        - name: webapp
+          image: webapp:1.0
+          imagePullPolicy: Never   # imaj Minikube'ün Docker'ına yüklenir
+          ports:
+            - containerPort: 8080
+          env:
+            - {name: ITER, value: "20000"}
+          resources:
+            requests: {cpu: "250m", memory: "128Mi"}
+            limits:   {cpu: "500m", memory: "256Mi"}
+          readinessProbe:
+            httpGet: {path: /health, port: 8080}
+            initialDelaySeconds: 2
+            periodSeconds: 2
+          livenessProbe:
+            httpGet: {path: /health, port: 8080}
+            initialDelaySeconds: 5
+            periodSeconds: 10
